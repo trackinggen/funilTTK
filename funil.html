@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>TikTok Bônus</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+body { background: #f0f0f0; display: flex; justify-content: center; min-height: 100vh; }
+.screen { display: none; flex-direction: column; align-items: center; width: 100%; max-width: 420px; background: #f0f0f0; min-height: 100vh; }
+.screen.is-active { display: flex; }
+/* TITLE */
+.title { font-size: 15px; font-weight: 600; color: #111; padding: 14px 0 10px; text-align: center; width: 100%; }
+/* SALDO BAR */
+.saldo { background: #fff; border-radius: 14px; margin: 6px 12px; width: calc(100% - 24px); padding: 14px 16px; }
+.container-saldo { display: flex; justify-content: space-between; align-items: center; }
+.saldo-info { display: flex; flex-direction: column; }
+.saldo-label { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; }
+.saldo-text { font-size: 13px; color: #555; }
+.p-saldo { width: 16px; height: 16px; }
+.saldo-valor { display: flex; align-items: center; }
+.valor-currency { font-size: 22px; font-weight: 800; color: #111; }
+.btn-sacar { background: #ff2d55; color: #fff; border: none; border-radius: 20px; padding: 8px 18px; font-size: 14px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+.pix-badge { display: flex; align-items: center; }
+.pix-badge img { width: 20px; height: 14px; filter: brightness(10); }
+/* BLOCO DOIS */
+.bloco-dois { background: #fff; border-radius: 14px; margin: 6px 12px; width: calc(100% - 24px); padding: 16px; }
+.parabens { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.parabens-txt { display: flex; flex-direction: column; }
+.parabens-txtum { font-size: 18px; font-weight: 700; color: #111; }
+.parabens-txtdois { font-size: 14px; color: #555; }
+.parabens-txtdois::before { content: "Você concluiu "; }
+.parabens-valor { font-size: 16px; font-weight: 700; color: #ff2d55; margin-top: 2px; }
+.parabens-img { width: 80px; height: auto; }
+.line { height: 1px; background: #eee; margin: 10px 0; }
+/* TASKS */
+.entre, .assistir-vid, .resgate, .pesquisas, .convide { padding: 12px 0; border-bottom: 1px solid #f0f0f0; }
+.entre-txt, .task-title { display: flex; flex-direction: column; }
+.entre-title { font-size: 14px; color: #111; font-weight: 500; }
+.entre-pts { font-size: 13px; color: #ff2d55; font-weight: 600; }
+.entre-data { font-size: 11px; color: #999; }
+.task-row { display: flex; justify-content: space-between; align-items: flex-start; }
+.btn-concluido { background: #f0f0f0; color: #999; border: none; border-radius: 20px; padding: 6px 14px; font-size: 12px; font-weight: 600; cursor: default; }
+.concluiu { background: #f8f8f8; border-radius: 8px; padding: 8px 12px; margin-top: 8px; font-size: 12px; color: #888; }
+/* DIAS */
+.dias-grid { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.dia-item { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.dia-circle { width: 34px; height: 34px; border-radius: 50%; background: #fff5f7; border: 1.5px solid #ffccd5; display: flex; align-items: center; justify-content: center; }
+.dia-circle img { width: 16px; }
+.dia-label { font-size: 10px; color: #999; }
+/* PONTOS TRACK */
+.pontos-track { display: flex; align-items: center; margin-top: 12px; gap: 0; }
+.ponto-item { display: flex; flex-direction: column; align-items: center; gap: 4px; flex: 1; }
+.ponto-circle { width: 30px; height: 30px; border-radius: 50%; background: #fff8e1; border: 2px solid #ffc107; display: flex; align-items: center; justify-content: center; }
+.ponto-circle img { width: 16px; }
+.ponto-label { font-size: 10px; color: #999; text-align: center; }
+.ponto-line { flex: 1; height: 2px; background: #e0e0e0; }
+/* SECTION THREE - CHECKOUT */
+.expira-saldo { background: #ff2d55; width: 100%; text-align: center; padding: 8px; font-size: 12px; font-weight: 700; color: #fff; letter-spacing: 1px; }
+.saldo-dois { background: #111; border-radius: 0; margin: 0; width: 100%; padding: 16px; }
+.saldo-info-dois .saldo-text-dois { color: #aaa; font-size: 12px; }
+.saldo-valor-dois { flex-direction: column; }
+.valor-currency-dois { color: #fff; font-size: 28px; }
+.total-pontos { font-size: 12px; color: #aaa; margin-top: 2px; }
+.total-pontos-dois { color: #fff; font-size: 13px; }
+.p-saldo-maior { width: 44px; height: 44px; }
+.linha { height: 1px; background: #333; margin: 0 16px; }
+.saldo-tres { background: #111; margin: 0; border-radius: 0; width: 100%; padding: 4px 16px 12px; }
+.saldo-sacar { background: #fff; border-radius: 14px; margin: 12px; width: calc(100% - 24px); }
+.saldo-info-sacar { flex-direction: column; width: 100%; }
+.saldo-sacar-text { font-size: 15px; font-weight: 700; color: #111; }
+.transferencia-area { display: flex; align-items: center; gap: 8px; margin: 6px 0 14px; }
+.transferencia-txt { font-size: 13px; color: #888; }
+.pix-logo-transf { width: 32px; }
+.widget-container { padding: 0 16px 12px; width: 100%; }
+.botoes-row { display: flex; gap: 8px; margin-bottom: 8px; }
+.btn-valor { flex: 1; padding: 10px; border: 1.5px solid #ddd; background: #fff; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; color: #111; }
+.btn-valor:hover { border-color: #ff2d55; color: #ff2d55; }
+.btn-valor.display-total { width: 100%; flex: none; text-align: center; font-size: 15px; font-weight: 700; color: #ff2d55; border-color: #ffccd5; background: #fff5f7; }
+.btn-obrigado { width: calc(100% - 32px); margin: 0 16px; background: #ccc; color: #fff; border: none; border-radius: 8px; padding: 14px; font-size: 15px; font-weight: 700; cursor: pointer; }
+.btn-obrigado.enabled { background: #ff2d55; cursor: pointer; }
+.obtem { padding: 12px 16px; font-size: 12px; color: #888; text-align: center; }
+/* SALDO POPUP */
+.saldo-popup { background: #fff; border-radius: 14px; margin: 12px; width: calc(100% - 24px); }
+/* MODAL */
+.modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 999; align-items: flex-end; justify-content: center; }
+.modal-overlay.open { display: flex; }
+.modal { background: #fff; border-radius: 20px 20px 0 0; width: 100%; max-width: 420px; padding: 28px 24px; text-align: center; }
+.modal-emoji { font-size: 36px; margin-bottom: 8px; }
+.modal-title { font-size: 18px; font-weight: 800; color: #111; margin-bottom: 8px; }
+.modal-subtitle { font-size: 14px; color: #555; margin-bottom: 16px; }
+.modal-value { font-size: 36px; font-weight: 900; color: #111; margin-bottom: 8px; }
+.modal-timer { font-size: 13px; color: #888; margin-bottom: 20px; }
+.modal-timer span { color: #ff2d55; font-weight: 700; }
+.btn-modal-close { background: #ff2d55; color: #fff; border: none; border-radius: 30px; padding: 14px; font-size: 16px; font-weight: 700; cursor: pointer; width: 100%; }
+</style>
+</head>
+<body>
+<main id="screens">
+
+  <!-- MODAL GOL DE PREMIOS -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-emoji">⚽🌟</div>
+      <div class="modal-title">Gol de Prêmios</div>
+      <div class="modal-subtitle">Parabéns! Como parte de uma campanha de recompensas exclusiva.</div>
+      <div class="modal-value">R$ 3.834,72</div>
+      <div class="modal-timer">Expira em <span id="modal-timer">00 : 16 : 00</span></div>
+      <button class="btn-modal-close" onclick="closeModal()">Obrigado</button>
+    </div>
+  </div>
+
+  <!-- SCREEN ONE -->
+  <section id="one" class="screen is-active">
+    <div class="title">TikTok Bônus</div>
+
+    <div class="saldo">
+      <div class="container-saldo">
+        <div class="saldo-info">
+          <div class="saldo-label">
+            <span class="saldo-text">Seu saldo</span>
+            <img class="p-saldo" src="https://achadinhosdasemana.live/images/p-saldo.svg" alt="">
+          </div>
+          <div class="saldo-valor" id="saldo-valor">
+            <span class="valor-currency valor-currency-dois valor-currency-tres">R$ 3.834,72</span>
+          </div>
+        </div>
+        <div class="saldo-action">
+          <button class="btn-sacar" onclick="goToCheckout()">
+            <span class="btn-text">Sacar</span>
+            <span class="pix-badge"><img src="https://achadinhosdasemana.live/images/pix-logo.svg" alt="PIX"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="bloco-dois">
+      <div class="parabens">
+        <div class="parabens-txt">
+          <span class="parabens-txtum">Parabéns!</span>
+          <span class="parabens-txtdois"><span class="nobreak">todas as tarefas</span></span>
+          <span class="parabens-valor">R$ 3.834,72</span>
+        </div>
+        <img class="parabens-img" src="https://achadinhosdasemana.live/images/parabens-img.png" alt="">
+      </div>
+      <div class="line"></div>
+
+      <!-- TASK: Entre por 14 dias -->
+      <div class="entre">
+        <div class="task-row">
+          <div class="entre-txt">
+            <span class="entre-title">Entre por 14 dias para ganhar</span>
+            <span class="entre-pts">8.414 pontos</span>
+            <span class="entre-data">• 12 de nov - 25 de nov</span>
+          </div>
+          <button class="btn-concluido"><span class="btn-concluido-text">Concluído</span></button>
+        </div>
+        <div class="concluiu">Você concluiu todos os dias de check-in.</div>
+        <div class="dias-grid">
+          <div class="dia-item"><div class="dia-circle"><img src="https://achadinhosdasemana.live/images/fi-bs-check.svg" alt="✓"></div><span class="dia-label">Dia 01</span></div>
+          <div class="dia-item"><div class="dia-circle"><img src="https://achadinhosdasemana.live/images/fi-bs-check.svg" alt="✓"></div><span class="dia-label">Dia 02</span></div>
+          <div class="dia-item"><div class="dia-circle"><img src="https://achadinhosdasemana.live/images/fi-bs-check.svg" alt="✓"></div><span class="dia-label">Dia 03</span></div>
+          <div class="dia-item"><div class="dia-circle"><img src="https://achadinhosdasemana.live/images/fi-bs-check.svg" alt="✓"></div><span class="dia-label">Dia 04</span></div>
+          <div class="dia-item"><div class="dia-circle"><img src="https://achadinhosdasemana.live/images/fi-bs-check.svg" alt="✓"></div><span class="dia-label">Dia 05</span></div>
+          <div class="dia-item"><div class="dia-circle"><img src="https://achadinhosdasemana.live/images/fi-bs-check.svg" alt="✓"></div><span class="dia-label">Dia 06</span></div>
+        </div>
+      </div>
+
+      <!-- TASK: Vê anúncios -->
+      <div class="entre">
+        <div class="task-row">
+          <div class="entre-txt">
+            <span class="entre-title">Vê anúncios direcionados diariamente para ganhares até</span>
+            <span class="entre-pts">2.730 pontos</span>
+            <span class="entre-data">• 30/30 anúncios assistidos</span>
+          </div>
+          <button class="btn-concluido">Concluído</button>
+        </div>
+      </div>
+
+      <!-- TASK: Assistir vídeos -->
+      <div class="entre">
+        <div class="task-row">
+          <div class="entre-txt">
+            <span class="entre-title">Assistir vídeos</span>
+            <span class="entre-pts">500 pontos</span>
+          </div>
+          <button class="btn-concluido">Concluído</button>
+        </div>
+        <div class="concluiu" style="margin-top:8px">Assista por 10 min</div>
+        <div class="pontos-track">
+          <div class="ponto-item"><div class="ponto-circle"><img src="https://achadinhosdasemana.live/images/p-assista.svg" alt="P"></div><span class="ponto-label">50 pontos</span></div>
+          <div class="ponto-line"></div>
+          <div class="ponto-item"><div class="ponto-circle"><img src="https://achadinhosdasemana.live/images/p-assista.svg" alt="P"></div><span class="ponto-label">100 pontos</span></div>
+          <div class="ponto-line"></div>
+          <div class="ponto-item"><div class="ponto-circle"><img src="https://achadinhosdasemana.live/images/p-assista.svg" alt="P"></div><span class="ponto-label">150 pontos</span></div>
+          <div class="ponto-line"></div>
+          <div class="ponto-item"><div class="ponto-circle"><img src="https://achadinhosdasemana.live/images/p-assista.svg" alt="P"></div><span class="ponto-label">225 pontos</span></div>
+        </div>
+      </div>
+
+      <!-- TASK: Resgates -->
+      <div class="entre">
+        <div class="task-row">
+          <div class="entre-txt">
+            <span class="entre-title">Resgate suas recompensas e ganhe</span>
+            <span class="entre-pts">640 pontos</span>
+            <span class="entre-data">• 8/8 resgatados</span>
+          </div>
+          <button class="btn-concluido">Concluído</button>
+        </div>
+      </div>
+
+      <!-- TASK: Pesquisas -->
+      <div class="entre">
+        <div class="task-row">
+          <div class="entre-txt">
+            <span class="entre-title">Faça 60 pesquisas diárias para ganhar até</span>
+            <span class="entre-pts">996 pontos</span>
+            <span class="entre-data">• 60 pesquisas feitas hoje</span>
+          </div>
+          <button class="btn-concluido">Concluído</button>
+        </div>
+      </div>
+
+      <!-- TASK: Convide -->
+      <div class="entre" style="border-bottom:none">
+        <div class="task-row">
+          <div class="entre-txt">
+            <span class="entre-title">Convide 1 amigo para se inscrever e ganhar</span>
+            <span class="entre-pts">100.000 pontos - 200.000 pontos</span>
+          </div>
+          <button class="btn-concluido">Concluído</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STICKY BOTTOM -->
+    <div class="saldo" style="position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:420px;margin:0;border-radius:0;border-top:1px solid #eee;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:10px 16px;">
+      <div>
+        <div class="saldo-label"><span class="saldo-text">Seu saldo</span><img class="p-saldo" src="https://achadinhosdasemana.live/images/p-saldo.svg" alt=""></div>
+        <span class="valor-currency" style="font-size:18px">R$ 3.834,72</span>
+      </div>
+      <button class="btn-sacar" onclick="goToCheckout()">
+        <span>Sacar</span>
+        <span class="pix-badge"><img src="https://achadinhosdasemana.live/images/pix-logo.svg" alt="PIX"></span>
+      </button>
+    </div>
+    <div style="height:70px"></div>
+
+    <!-- EXPIRA TIMER ONE -->
+    <div style="text-align:center;padding:10px;font-size:12px;color:#888">
+      Expira em <span id="timer-one" style="font-weight:700;color:#ff2d55">00 : 15 : 00</span>
+    </div>
+  </section>
+
+  <!-- SCREEN THREE: CHECKOUT -->
+  <section id="three" class="screen">
+    <div class="expira-saldo">
+      SEU SALDO EXPIRA EM <span id="timer-three">00 : 15 : 00</span>
+    </div>
+    <div class="title">Resgatar recompensas</div>
+
+    <div class="saldo saldo-dois">
+      <div class="container-saldo">
+        <div class="saldo-info saldo-info-dois">
+          <div class="saldo-label"><span class="saldo-text saldo-text-dois">Seu saldo</span></div>
+          <div class="saldo-valor saldo-valor-dois">
+            <span class="valor-currency valor-currency-dois">R$ 3.834,72</span>
+            <span class="total-pontos">= 28.347.200 pontos (s)</span>
+          </div>
+        </div>
+        <div class="saldo-action">
+          <span class="saldo-img"><img class="p-saldo p-saldo-maior" src="https://achadinhosdasemana.live/images/p-saldo-maior.png" alt=""></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="linha"></div>
+
+    <div class="saldo saldo-tres">
+      <div class="container-saldo">
+        <div class="saldo-info saldo-info-dois">
+          <div class="saldo-valor saldo-valor-dois">
+            <span class="total-pontos total-pontos-dois">Última recompensa: R$ 646,43</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SACAR DINHEIRO -->
+    <div class="saldo saldo-sacar">
+      <div class="container-saldo" style="padding-bottom:12px">
+        <div class="saldo-info saldo-info-sacar">
+          <div class="saldo-label"><span class="saldo-sacar-text">Sacar dinheiro</span></div>
+          <div class="transferencia-area">
+            <img class="fi-rs-credit-card" src="https://achadinhosdasemana.live/images/fi-rs-credit-card.png" alt="" style="width:20px">
+            <span class="transferencia-txt">Transferencia via /</span>
+            <img class="pix-logo-transf" src="https://achadinhosdasemana.live/images/pix-logo.svg" alt="PIX">
+          </div>
+        </div>
+      </div>
+      <div class="widget-container">
+        <div class="botoes-row botoes-row-sacar">
+          <button class="btn-valor" onclick="selectValor(this, '1.5')">R$1,5</button>
+          <button class="btn-valor" onclick="selectValor(this, '5')">R$5</button>
+          <button class="btn-valor" onclick="selectValor(this, '10')">R$10</button>
+        </div>
+        <button class="btn-valor display-total" onclick="selectValor(this, '3834.72')">R$ 3.834,72</button>
+      </div>
+      <button class="btn-obrigado btn-sacar-indisponivel" id="btnSacarDinheiro" onclick="doSacar()" style="margin-bottom:12px">
+        <span class="btn-text">Sacar dinheiro</span>
+      </button>
+      <div class="obtem obtem-sacar sacar-dinheiro">
+        <span>Para sacar dinheiro, você precisa de um saldo mínimo de R$1,5. Os limites de saque para transações individuais e mensais podem variar conforme o país ou região.</span>
+      </div>
+    </div>
+
+    <!-- OBTENHA MOEDAS -->
+    <div class="saldo" style="margin-bottom:12px">
+      <div class="container-saldo" style="align-items:flex-start;gap:12px">
+        <div class="saldo-info" style="flex:1">
+          <span style="font-size:15px;font-weight:700;color:#111;display:block;margin-bottom:4px">Obtenha Moedas para a LIVE</span>
+          <span style="font-size:13px;color:#888">Use Moedas para enviar presentes virtuais para seus hosts de live Favoritos.</span>
+          <img src="https://achadinhosdasemana.live/images/flor.png" alt="" style="width:60px;margin-top:10px">
+        </div>
+      </div>
+      <button class="btn-obrigado" style="margin:10px 16px 12px;width:calc(100% - 32px);background:#ccc" disabled>Indisponível</button>
+    </div>
+
+    <!-- RECARGA MOVEL -->
+    <div class="saldo" style="margin-bottom:80px">
+      <div class="saldo-info" style="padding:4px 0">
+        <span style="font-size:15px;font-weight:700;color:#111;display:block;margin-bottom:8px">Recarga móvel</span>
+        <span style="font-size:13px;color:#bbb">+55 | 12345678901</span>
+      </div>
+      <button class="btn-obrigado" style="margin:10px 16px 8px;width:calc(100% - 32px);background:#ccc" disabled>Indisponível</button>
+      <div class="obtem"><span>Voce precisa de um saldo mínimo de R$10 para recarga de celular</span></div>
+    </div>
+
+    <!-- STICKY BOTTOM THREE -->
+    <div class="saldo saldo-popup" style="position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:420px;margin:0;border-radius:0;border-top:1px solid #eee;z-index:10;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;">
+      <div>
+        <div class="saldo-label"><span class="saldo-text">Seu saldo</span><img class="p-saldo" src="https://achadinhosdasemana.live/images/p-saldo.svg" alt=""></div>
+        <span class="valor-currency" style="font-size:18px">R$ 3.834,72</span>
+      </div>
+      <button class="btn-sacar" onclick="doSacar()">
+        <span>Sacar</span>
+        <span class="pix-badge"><img src="https://achadinhosdasemana.live/images/pix-logo.svg" alt="PIX"></span>
+      </button>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  // TIMER
+  var totalSeconds = 16 * 60;
+  function formatTime(s) {
+    var h = Math.floor(s / 3600);
+    var m = Math.floor((s % 3600) / 60);
+    var sec = s % 60;
+    return String(h).padStart(2,'0') + ' : ' + String(m).padStart(2,'0') + ' : ' + String(sec).padStart(2,'0');
+  }
+  function tick() {
+    if (totalSeconds > 0) totalSeconds--;
+    var t = formatTime(totalSeconds);
+    var el1 = document.getElementById('timer-one');
+    var el3 = document.getElementById('timer-three');
+    var elm = document.getElementById('modal-timer');
+    if (el1) el1.textContent = t;
+    if (el3) document.getElementById('timer-three').textContent = t;
+    if (elm) elm.textContent = t;
+  }
+  setInterval(tick, 1000);
+
+  // MODAL
+  setTimeout(function() {
+    document.getElementById('modalOverlay').classList.add('open');
+  }, 500);
+
+  function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('open');
+  }
+
+  // NAVIGATE
+  function goToCheckout() {
+    document.getElementById('one').classList.remove('is-active');
+    document.getElementById('three').classList.add('is-active');
+    window.scrollTo(0, 0);
+  }
+
+  // SELECT VALOR
+  var selectedVal = null;
+  function selectValor(btn, val) {
+    selectedVal = val;
+    document.querySelectorAll('.btn-valor').forEach(b => b.style.borderColor = '');
+    btn.style.borderColor = '#ff2d55';
+    var sacarBtn = document.getElementById('btnSacarDinheiro');
+    sacarBtn.classList.add('enabled');
+    sacarBtn.style.background = '#ff2d55';
+  }
+
+  // SACAR
+  function doSacar() {
+    window.location.href = 'SUA_URL_CHECKOUT';
+  }
+</script>
+</body>
+</html>
